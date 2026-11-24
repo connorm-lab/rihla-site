@@ -1,0 +1,12 @@
+# Old Shopify URLs -> homepage (permanent)
+/products/*     /  301
+/products       /  301
+/collections/*  /  301
+/collections    /  301
+/pages/*        /  301
+/blogs/*        /  301
+/policies/*     /  301
+/account/*      /  301
+/account        /  301
+/cart           /  301
+/search         /  301
