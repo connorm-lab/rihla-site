@@ -262,6 +262,14 @@ a:focus-visible {
   line-height: 1.15;
 }
 
+.page-head h2 {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+  line-height: 1.15;
+}
+
 .page-head p {
   max-width: 34rem;
   margin: 0 auto;
