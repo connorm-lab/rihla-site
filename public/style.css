@@ -446,3 +446,99 @@ a:focus-visible {
   margin: 0;
   color: var(--muted);
 }
+
+/* Enquiry form */
+
+.enquiry-form {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 34rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field label {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.enquiry-form input,
+.enquiry-form textarea {
+  width: 100%;
+  padding: 0.6rem 0;
+  background: transparent;
+  color: var(--ivory);
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  font: inherit;
+}
+
+.enquiry-form textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.enquiry-form input:focus-visible,
+.enquiry-form textarea:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 4px;
+  border-bottom-color: var(--brass);
+}
+
+/* Stop browser autofill turning fields light blue on the dark theme */
+.enquiry-form input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ivory);
+  box-shadow: 0 0 0 1000px var(--black) inset;
+}
+
+.enquiry-form button {
+  justify-self: start;
+  padding: 0.85rem 2.25rem;
+  background: transparent;
+  color: var(--ivory);
+  border: 1px solid var(--brass);
+  font: inherit;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.enquiry-form button:hover {
+  background: var(--brass);
+  color: var(--black);
+}
+
+.enquiry-form button:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 4px;
+}
+
+.enquiry-form button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.form-status {
+  min-height: 1.75em;
+  margin: 0;
+  color: var(--ivory);
+}
+
+/* Honeypot field: off-screen for people, still present for bots */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enquiry-form button {
+    transition: none;
+  }
+}

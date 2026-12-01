@@ -8,7 +8,7 @@
   <input name="website" tabindex="-1" autocomplete="off"
          style="position:absolute;left:-9999px" aria-hidden="true">
 
-  <div class="cf-turnstile" data-sitekey="0x4AAAAAAGa1RQiXtp-0G1Tw"></div>
+  <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA"></div>
   <button type="submit">Send enquiry</button>
   <p id="enquiry-status" role="status"></p>
 </form>
@@ -20,6 +20,8 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     status.textContent = "Sending…";
+    const button = form.querySelector("button");
+    button.disabled = true;          // before the fetch
     const fd = new FormData(form);
     const payload = Object.fromEntries(fd.entries());
     payload.turnstileToken = payload["cf-turnstile-response"];
@@ -36,5 +38,6 @@
     } catch {
       status.textContent = "Sorry, something went wrong. Please email us directly.";
     }
+    finally { button.disabled = false; }
   });
 </script>

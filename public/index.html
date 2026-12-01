@@ -85,6 +85,41 @@
         </dl>
       </div>
     </section>
+
+    <section class="section" id="enquire">
+      <h2>Enquire</h2>
+      <div class="body">
+        <form class="enquiry-form" id="enquiry-form">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" required maxlength="100" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required maxlength="200" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="fragrance">Fragrance you're interested in (optional)</label>
+            <input id="fragrance" name="fragrance" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required maxlength="2000"></textarea>
+          </div>
+
+          <!-- honeypot: hidden from people, bots fill it in -->
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="dark"></div>
+          <button type="submit">Send enquiry</button>
+          <p class="form-status" id="enquiry-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
