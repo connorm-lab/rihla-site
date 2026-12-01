@@ -1,0 +1,40 @@
+<form id="enquiry-form">
+  <input name="name" placeholder="Your name" required maxlength="100">
+  <input name="email" type="email" placeholder="Email" required maxlength="200">
+  <input name="fragrance" placeholder="Fragrance you're interested in" maxlength="100">
+  <textarea name="message" placeholder="Your message" required maxlength="2000"></textarea>
+
+  <!-- honeypot: hidden from people, bots fill it in -->
+  <input name="website" tabindex="-1" autocomplete="off"
+         style="position:absolute;left:-9999px" aria-hidden="true">
+
+  <div class="cf-turnstile" data-sitekey="YOUR_SITE_KEY"></div>
+  <button type="submit">Send enquiry</button>
+  <p id="enquiry-status" role="status"></p>
+</form>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+  const form = document.getElementById("enquiry-form");
+  const status = document.getElementById("enquiry-status");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    status.textContent = "Sending…";
+    const fd = new FormData(form);
+    const payload = Object.fromEntries(fd.entries());
+    payload.turnstileToken = payload["cf-turnstile-response"];
+    delete payload["cf-turnstile-response"];
+    try {
+      const res = await fetch("https://YOUR-FUNCTION-URL/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error();
+      form.reset();
+      status.textContent = "Thank you, we'll be in touch soon.";
+    } catch {
+      status.textContent = "Sorry, something went wrong. Please email us directly.";
+    }
+  });
+</script>
