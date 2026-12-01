@@ -449,11 +449,14 @@ a:focus-visible {
 
 /* Enquiry form */
 
+
 .enquiry-form {
   display: grid;
   gap: 1.75rem;
   max-width: 34rem;
 }
+
+.content-wrap .enquiry-form { margin-inline: auto; }
 
 .field {
   display: grid;

@@ -3,19 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rihla Fragrances | Arabic and Middle Eastern perfumes</title>
-  <meta name="description" content="Rihla Fragrances is a small Australian business offering Arabic and Middle Eastern perfumes, from oud and amber to rose and attar.">
+  <title>Contact | Rihla Fragrances</title>
+  <meta name="description" content="Ask Rihla Fragrances about availability, or to place an order.">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="Rihla Fragrances">
-  <meta property="og:description" content="Arabic and Middle Eastern perfumes.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="logo.png">
-  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
@@ -23,55 +19,83 @@
 
   <header class="site-nav">
     <nav aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#collections">Collections</a>
+      <a href="/#about">About</a>
+      <a href="/#collections">Collections</a>
       <a href="/events">Events</a>
       <a href="/how-to-order">How to order</a>
-      <a href="/contact">Contact</a>
+      <a href="/contact" aria-current="page">Contact</a>
     </nav>
   </header>
+
+  <main id="main">
+    <header class="page-head">
+      <h1>Contact</h1>
+      <p>Ask about availability, or to place an order.</p>
+    </header>
+
+    <div class="content-wrap">
+      <form class="enquiry-form" id="enquiry-form">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" required maxlength="100" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required maxlength="200" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="fragrance">Fragrance you're interested in (optional)</label>
+          <input id="fragrance" name="fragrance" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required maxlength="2000"></textarea>
+        </div>
+
+        <!-- honeypot: hidden from people, bots fill it in -->
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="dark"></div>
+        <button type="submit">Send enquiry</button>
+        <p class="form-status" id="enquiry-status" role="status"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Rihla Fragrances. ABN 51 503 273 644</p>
+  </footer>
+
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script>
+    const form = document.getElementById("enquiry-form");
+    const status = document.getElementById("enquiry-status");
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        status.textContent = "Sending…";
+        const button = form.querySelector("button");
+        button.disabled = true;          // before the fetch
+        const fd = new FormData(form);
+        const payload = Object.fromEntries(fd.entries());
+        payload.turnstileToken = payload["cf-turnstile-response"];
+        delete payload["cf-turnstile-response"];
+        try {
+        const res = await fetch("https://g6giq2u7e72r4c7g7p5pyqzkoq0uvfie.lambda-url.ap-southeast-2.on.aws/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error();
+        form.reset();
+        status.textContent = "Thank you, we'll be in touch soon.";
+        } catch {
+        status.textContent = "Sorry, something went wrong. Please email us directly.";
+        }
+        finally { button.disabled = false; }
+    });
+    </script>
 </body>
-
-<form id="enquiry-form">
-  <input name="name" placeholder="Your name" required maxlength="100">
-  <input name="email" type="email" placeholder="Email" required maxlength="200">
-  <input name="fragrance" placeholder="Fragrance you're interested in" maxlength="100">
-  <textarea name="message" placeholder="Your message" required maxlength="2000"></textarea>
-
-  <!-- honeypot: hidden from people, bots fill it in -->
-  <input name="website" tabindex="-1" autocomplete="off"
-         style="position:absolute;left:-9999px" aria-hidden="true">
-
-  <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA"></div>
-  <button type="submit">Send enquiry</button>
-  <p id="enquiry-status" role="status"></p>
-</form>
-
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script>
-  const form = document.getElementById("enquiry-form");
-  const status = document.getElementById("enquiry-status");
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    status.textContent = "Sending…";
-    const button = form.querySelector("button");
-    button.disabled = true;          // before the fetch
-    const fd = new FormData(form);
-    const payload = Object.fromEntries(fd.entries());
-    payload.turnstileToken = payload["cf-turnstile-response"];
-    delete payload["cf-turnstile-response"];
-    try {
-      const res = await fetch("https://g6giq2u7e72r4c7g7p5pyqzkoq0uvfie.lambda-url.ap-southeast-2.on.aws/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error();
-      form.reset();
-      status.textContent = "Thank you, we'll be in touch soon.";
-    } catch {
-      status.textContent = "Sorry, something went wrong. Please email us directly.";
-    }
-    finally { button.disabled = false; }
-  });
-</script>
+</html>
