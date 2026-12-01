@@ -58,7 +58,7 @@
           <input id="website" name="website" tabindex="-1" autocomplete="off">
         </div>
 
-        <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="dark"></div>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGa9WYcCMc6py21c" data-theme="dark"></div>
         <button type="submit">Send enquiry</button>
         <p class="form-status" id="enquiry-status" role="status"></p>
       </form>
@@ -83,7 +83,7 @@
         payload.turnstileToken = payload["cf-turnstile-response"];
         delete payload["cf-turnstile-response"];
         try {
-        const res = await fetch("https://g6giq2u7e72r4c7g7p5pyqzkoq0uvfie.lambda-url.ap-southeast-2.on.aws/", {
+        const res = await fetch("https://ejm2jkeurmikzjljplfrjcbbeu0vbjig.lambda-url.ap-southeast-2.on.aws/", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
