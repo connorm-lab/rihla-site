@@ -58,7 +58,7 @@
           <input id="website" name="website" tabindex="-1" autocomplete="off">
         </div>
 
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGa9WYcCMc6py21c" data-theme="dark"></div>
+        <div id="turnstile-widget"></div>
         <button type="submit">Send enquiry</button>
         <p class="form-status" id="enquiry-status" role="status"></p>
       </form>
@@ -69,33 +69,49 @@
     <p>&copy; 2026 Rihla Fragrances. ABN 51 503 273 644</p>
   </footer>
 
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <script>
+ <!-- A: loads your settings (function URL and site key) -->
+  <script src="/config.js"></script>
+
+  <!-- B: Turnstile, drawn using the site key from config.js -->
+  <script>
+    function renderTurnstile() {
+      turnstile.render("#turnstile-widget", {
+        sitekey: RIHLA_CONFIG.turnstileSiteKey,
+        theme: "dark",
+      });
+    }
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=renderTurnstile" async defer></script>
+
+  <!-- C: your submit script, now using the URL from config.js -->
+  <script>
     const form = document.getElementById("enquiry-form");
     const status = document.getElementById("enquiry-status");
     form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        status.textContent = "Sending…";
-        const button = form.querySelector("button");
-        button.disabled = true;          // before the fetch
-        const fd = new FormData(form);
-        const payload = Object.fromEntries(fd.entries());
-        payload.turnstileToken = payload["cf-turnstile-response"];
-        delete payload["cf-turnstile-response"];
-        try {
-        const res = await fetch("https://ejm2jkeurmikzjljplfrjcbbeu0vbjig.lambda-url.ap-southeast-2.on.aws/", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
+      e.preventDefault();
+      status.textContent = "Sending…";
+      const button = form.querySelector("button");
+      button.disabled = true;
+      const fd = new FormData(form);
+      const payload = Object.fromEntries(fd.entries());
+      payload.turnstileToken = payload["cf-turnstile-response"];
+      delete payload["cf-turnstile-response"];
+      try {
+        const res = await fetch(RIHLA_CONFIG.enquiryUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
         });
         if (!res.ok) throw new Error();
         form.reset();
         status.textContent = "Thank you, we'll be in touch soon.";
-        } catch {
+      } catch {
         status.textContent = "Sorry, something went wrong. Please email us directly.";
-        }
-        finally { button.disabled = false; }
+      } finally {
+        button.disabled = false;
+        turnstile.reset();   // a Turnstile token works once, so get a fresh one
+      }
     });
-    </script>
+  </script>
 </body>
 </html>
