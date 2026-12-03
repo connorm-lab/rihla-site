@@ -1,92 +1,172 @@
-# Site Name
+# Rihla Fragrances website
 
-A static website hosted on [Cloudflare Workers](https://developers.cloudflare.com/workers/) using static assets, with automatic deployment from GitHub.
+The website for Rihla Fragrances, a small Adelaide business offering Arabic and Middle Eastern perfumes. It is a static HTML site hosted as a Cloudflare Worker, with a small AWS serverless backend that handles the enquiry form.
 
-**Live site:** https://your-site.workers.dev <!-- replace with your URL or custom domain -->
+- **Live site:** https://rihlafragrances.com.au
+- **Staging:** the `workers.dev` preview URL that Cloudflare builds for the `staging` branch
+- **Environment settings and variable reference:** [`docs/environments.md`](docs/environments.md)
 
-## Project structure
+_Last updated: 2026-12-04_
+
+---
+
+## How it fits together
+
+```
+Visitor
+   |
+   v
+Cloudflare Worker (static HTML, CSS, JS)  <-- GitHub repo (main = production)
+   |
+   |  contact form (POST, JSON)
+   v
+AWS Lambda Function URL  (Python 3.14, ap-southeast-2)
+   |-- Cloudflare Turnstile ...... is this a human?
+   |-- SES Email Validation ...... does the address look deliverable?
+   |-- DynamoDB .................. stores every enquiry
+   |-- SNS ....................... emails the enquiry to the business inbox
+   '-- SES ....................... sends the customer a confirmation (best effort)
+```
+
+- **Domain:** registered at VentraIP, DNS managed at Cloudflare.
+- **Hosting:** Cloudflare Worker serving static assets, deployed automatically from this repo.
+- **Backend:** AWS (Lambda, DynamoDB, SNS, SES, CloudWatch), region `ap-southeast-2` (Sydney).
+
+## Repository layout
+
+> Adjust this to match the repo if it differs.
 
 ```
 .
-├── public/            # Site files served by Cloudflare (HTML, CSS, JS, images)
-│   └── index.html
-├── wrangler.jsonc     # Cloudflare Worker configuration
-├── .gitignore
-└── README.md
+├── index.html            Home page
+├── contact.html          Enquiry form
+├── events.html           Events
+├── how-to-order.html     How to order
+├── style.css             All site styles (including the form)
+├── config.js             Chooses test or production form settings by hostname
+├── logo.png, favicon.png
+├── wrangler.jsonc        Cloudflare Worker config (assets directory)
+├── backend/
+│   └── lambda_function.py   Source of truth for the enquiry Lambda
+└── docs/
+    └── environments.md   Variables, resources and DNS records per environment
 ```
 
-Everything inside `public/` is deployed as-is. Anything outside it (including this README) is not served.
+## Working on the site
 
-## Configuration
-
-`wrangler.jsonc` points Cloudflare at the static assets directory:
-
-```jsonc
-{
-  "name": "my-site",
-  "compatibility_date": "2026-11-25",
-  "assets": { "directory": "./public" }
-}
-```
-
-The `name` must match the Worker name in the Cloudflare dashboard.
-
-## Local development
-
-Clone the repo:
+`main` is production. Every push to `main` deploys to the live site. Work happens on a short-lived `staging` branch, which Cloudflare builds as a preview.
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git switch main
+git pull
+git switch -c staging
+git push -u origin staging       # Cloudflare builds a preview URL
+# ...make changes, commit, push, test on the preview URL...
+# open a pull request staging -> main, merge it, then clean up:
+git switch main
+git pull
+git branch -d staging
+git push origin --delete staging
+git fetch --prune
 ```
 
-Preview locally with any of these:
+Preview builds need "Enable Preview Builds" ticked in the Worker's build settings (Settings, Build, Branch control).
 
-```bash
-# Option 1: Wrangler (matches production behaviour)
-npx wrangler dev
+### Test and production settings come from `config.js`
 
-# Option 2: simple static server
-npx serve public
-```
+The page picks its settings by hostname, so the same code runs everywhere:
 
-Or use the **Live Server** extension in VS Code and open `public/index.html`.
+| Where the page is served | Function URL | Turnstile site key |
+|---|---|---|
+| `rihlafragrances.com.au`, `www.rihlafragrances.com.au` | production function | real site key |
+| anything else (previews, localhost) | test function | Cloudflare's always-pass test key |
 
-## Deployment
+Nothing needs swapping when merging. Both sets of values live in `config.js`. If the domain ever changes, update the `isProd` hostname list or production visitors will get the test settings.
 
-Deployment is automatic via Cloudflare Workers Builds, connected to this GitHub repo.
+## The enquiry form
 
-| Action | Result |
-| --- | --- |
-| Push to `main` | Builds and deploys to production |
-| Push to another branch | Preview build only (if enabled in Cloudflare settings) |
+When someone submits the form on `/contact`:
 
-Typical workflow:
+1. The browser posts JSON to the Lambda Function URL.
+2. **Checks that run first:** payload size limit (5 KB), JSON and field validation, a hidden honeypot field, then Cloudflare Turnstile verification.
+3. **Email check (only if confirmations are on):** SES Email Validation returns a HIGH, MEDIUM or LOW verdict for the address. This never blocks the enquiry.
+4. **The enquiry is saved** to DynamoDB (with the verdict as `emailCheck`) and **a notification is sent** through SNS to the business inbox, including the verdict.
+5. **A confirmation email** goes to the customer only if confirmations are on and the verdict is HIGH or MEDIUM. This step is best effort: a failure is logged and the customer still sees success, because the enquiry is already saved.
 
-```bash
-git add .
-git commit -m "Describe your change"
-git push
-```
+Why it works this way:
 
-Build settings in Cloudflare (**Workers & Pages → your Worker → Settings → Builds**):
+- An enquiry is never lost because of an email problem. Saving and notifying come before anything customer-facing.
+- The confirmation is a **fixed template**. It only echoes a sanitised first name (letters in any alphabet; titles like "Mr" are skipped), never the message or fragrance field, so the form can't be used to send a stranger's text or links from this domain.
+- SES Email Validation costs roughly 1 cent per address, so it runs after Turnstile and only when confirmations are enabled.
 
-- **Build command:** *(none)*
-- **Deploy command:** `npx wrangler deploy`
-- **Production branch:** `main`
+The Lambda source is `backend/lambda_function.py`. At the moment it is deployed by pasting into the Lambda console and clicking **Deploy**. Terraform is on the roadmap.
 
-Build status and logs are available in the Cloudflare dashboard under the Worker's **Deployments** and **Builds** tabs.
+## Email setup (SES)
 
-## Custom domain
+| Item | Value |
+|---|---|
+| Verified identity | `notify.rihlafragrances.com.au` (Easy DKIM) |
+| Custom MAIL FROM | `mail.notify.rihlafragrances.com.au` |
+| From address | `Rihla Fragrances <enquiries@notify.rihlafragrances.com.au>` |
+| Reply-To | `hello@rihlafragrances.com.au` (a real inbox; `enquiries@notify...` has none) |
+| Bounces and complaints | SNS topic, delivered to the bounces mailbox |
+| Suppression list | Account-level list enabled for bounces and complaints |
 
-Domains are managed under **Settings → Domains & Routes** on the Worker in the Cloudflare dashboard.
+A subdomain is used for automated mail so any reputation problem stays away from the main domain that business email uses. Authentication (SPF, DKIM, DMARC) passes in test messages. A brand-new domain may still land in junk at first; replies and real engagement build reputation over time.
+
+DNS records for this live in Cloudflare and are listed in [`docs/environments.md`](docs/environments.md). The DKIM CNAMEs must be **DNS only** (grey cloud), not proxied.
+
+## Monitoring
+
+CloudWatch alarms on the production function notify an ops SNS topic (separate from enquiry notifications):
+
+- Lambda `Errors` at 1 or more in 5 minutes
+- Function URL 5xx responses at 1 or more in 5 minutes
+- `Invocations` spike (possible spam or abuse)
+- `Throttles` (relevant only if reserved concurrency is set)
+
+Also worth watching: SES bounce and complaint rates, and the `emailCheck` values in DynamoDB.
+
+## Common tasks
+
+| Task | How |
+|---|---|
+| Turn customer confirmations on or off | Set `SEND_CONFIRMATION` to `true` or `false` on the Lambda (Configuration, Environment variables). No deploy needed. |
+| Change the confirmation wording | Edit `send_confirmation` in `backend/lambda_function.py`, paste into the Lambda, Deploy. |
+| Allow a new website origin | Lambda, Configuration, Function URL, Edit, add it to CORS **Allow origin**. Don't also add CORS headers in the code; duplicates make browsers reject the response. |
+| Rotate the Turnstile secret | Create or roll the secret in the Cloudflare Turnstile dashboard, then update `TURNSTILE_SECRET` on the Lambda. |
+| Read enquiries | DynamoDB console, the table, Explore table items. |
+| See why something failed | Lambda, Monitor, View CloudWatch logs. |
+| Check if an address was suppressed | SES, Configuration, Suppression list. |
+| Look up a sent confirmation | SES Virtual Deliverability Manager, Messages (needs VDM enabled). |
 
 ## Troubleshooting
 
-- **Build fails:** check the build log in the Cloudflare dashboard. Confirm `wrangler.jsonc` exists in the repo root and `assets.directory` matches your folder name.
-- **Changes don't appear:** confirm the push went to the production branch, the build succeeded, and then hard refresh (`Ctrl+Shift+R`).
-- **Deployed to the wrong Worker:** the `name` in `wrangler.jsonc` must exactly match the existing Worker.
+| Symptom | Likely cause |
+|---|---|
+| Form says "something went wrong", browser console shows a CORS error | The page's origin isn't in the Function URL's allowed origins |
+| `403` from the function | Turnstile mismatch: real site key with the dummy secret, or the reverse. Keep the pair matched per environment |
+| Turnstile shows "invalid site key" | `data-sitekey`/`sitekey` is a placeholder, a typo, or the secret key was pasted by mistake |
+| `502` from the function | Turnstile verification couldn't be reached, or the function crashed. Check the logs |
+| `Runtime.ImportModuleError` | The deployed code imports a package that isn't available. The current code needs only the standard library and `boto3` |
+| Enquiry saved but no confirmation | `SEND_CONFIRMATION` is `false`, the verdict was LOW, or SES rejected the send. See the `Confirmation email failed` log line |
+| Confirmation lands in junk | Check `Authentication-Results` in the message headers. If SPF, DKIM and DMARC pass, it is a reputation issue, not a setup fault |
+| Browser shows `static.cloudflareinsights.com` blocked | Unrelated to the form. It is Cloudflare's analytics script being blocked by the browser |
 
-## License
+## Secrets and what is public
 
-Add your license here (e.g. MIT), or remove this section.
+- **Public by design:** the Turnstile site key and the Lambda Function URL (both appear in page source). Protection comes from Turnstile, validation, size limits and the honeypot, not from hiding the URL.
+- **Secret:** the production `TURNSTILE_SECRET`. It lives only in the Lambda environment variable and a password manager. **Never commit it.**
+- AWS credentials never belong in this repo. When Terraform is added, ignore `*.tfstate`, `*.tfstate.*`, `.terraform/` and any `*.tfvars` containing secrets.
+
+## Roadmap
+
+1. Rebuild the backend in Terraform with a least-privilege execution role (backlog)
+2. Backups for the enquiries table
+3. Catalogue and stock data in DynamoDB with a small read API
+4. Private admin page for viewing and marking enquiries
+5. AI-drafted replies for review (never sent automatically)
+
+## Costs
+
+At current volume the AWS side costs cents per month, mostly SES sending and email validation. Lambda, DynamoDB, SNS and CloudWatch alarms stay within free allowances. Budget alerts are set on the AWS account.
