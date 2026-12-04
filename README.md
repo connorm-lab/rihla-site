@@ -4,7 +4,7 @@ The website for Rihla Fragrances, a small Adelaide business offering Arabic and 
 
 - **Live site:** https://rihlafragrances.com.au
 - **Staging:** the `workers.dev` preview URL that Cloudflare builds for the `staging` branch
-- **Environment settings and variable reference:** [`docs/environments.md`](docs/environments.md)
+- **Environment settings and variable reference:** [`Environments.md`](Environments.md)
 
 _Last updated: 2026-12-04_
 
@@ -34,22 +34,25 @@ AWS Lambda Function URL  (Python 3.14, ap-southeast-2)
 
 ## Repository layout
 
-> Adjust this to match the repo if it differs.
-
 ```
 .
-├── index.html            Home page
-├── contact.html          Enquiry form
-├── events.html           Events
-├── how-to-order.html     How to order
-├── style.css             All site styles (including the form)
-├── config.js             Chooses test or production form settings by hostname
-├── logo.png, favicon.png
-├── wrangler.jsonc        Cloudflare Worker config (assets directory)
+├── public/                  Everything the Worker serves
+│   ├── index.html           Home page
+│   ├── contact.html         Enquiry form
+│   ├── events.html          Events
+│   ├── how-to-order.html    How to order
+│   ├── 404.html             Not-found page
+│   ├── style.css            All site styles (including the form)
+│   ├── config.js            Chooses test or production form settings by hostname
+│   ├── logo.png, favicon.png
+│   ├── _redirects           Cloudflare redirect rules
+│   ├── robots.txt
+│   └── sitemap.xml
 ├── backend/
 │   └── lambda_function.py   Source of truth for the enquiry Lambda
-└── docs/
-    └── environments.md   Variables, resources and DNS records per environment
+├── wrangler.jsonc           Cloudflare Worker config (serves ./public, 404 handling)
+├── Environments.md          Variables, resources and DNS records per environment
+└── README.md
 ```
 
 ## Working on the site
@@ -99,7 +102,7 @@ Why it works this way:
 - The confirmation is a **fixed template**. It only echoes a sanitised first name (letters in any alphabet; titles like "Mr" are skipped), never the message or fragrance field, so the form can't be used to send a stranger's text or links from this domain.
 - SES Email Validation costs roughly 1 cent per address, so it runs after Turnstile and only when confirmations are enabled.
 
-The Lambda source is `backend/lambda_function.py`. At the moment it is deployed by pasting into the Lambda console and clicking **Deploy**. Terraform is on the roadmap.
+The Lambda source is `backend/lambda_function.py`, and the repo copy is the source of truth. At the moment it is deployed by pasting it into the Lambda console and clicking **Deploy** (test function first, then production). Edit the repo copy, not the console, so the two don't drift. Terraform is on the roadmap.
 
 ## Email setup (SES)
 
@@ -114,13 +117,14 @@ The Lambda source is `backend/lambda_function.py`. At the moment it is deployed 
 
 A subdomain is used for automated mail so any reputation problem stays away from the main domain that business email uses. Authentication (SPF, DKIM, DMARC) passes in test messages. A brand-new domain may still land in junk at first; replies and real engagement build reputation over time.
 
-DNS records for this live in Cloudflare and are listed in [`docs/environments.md`](docs/environments.md). The DKIM CNAMEs must be **DNS only** (grey cloud), not proxied.
+DNS records for this live in Cloudflare and are listed in [`Environments.md`](Environments.md). The DKIM CNAMEs must be **DNS only** (grey cloud), not proxied.
 
 ## Monitoring
 
-CloudWatch alarms on the production function notify an ops SNS topic (separate from enquiry notifications):
+CloudWatch alarms on the production function (plus the notification-failure alarm on test) notify an ops SNS topic (separate from enquiry notifications):
 
 - Lambda `Errors` at 1 or more in 5 minutes
+- Notification failures: the function catches SNS errors (the enquiry is already saved) and logs a line starting `ERROR Notification failed`. These don't count as Lambda `Errors`, so a CloudWatch metric filter on that text has its own alarm, on both test and production
 - Function URL 5xx responses at 1 or more in 5 minutes
 - `Invocations` spike (possible spam or abuse)
 - `Throttles` (relevant only if reserved concurrency is set)
@@ -150,6 +154,7 @@ Also worth watching: SES bounce and complaint rates, and the `emailCheck` values
 | `502` from the function | Turnstile verification couldn't be reached, or the function crashed. Check the logs |
 | `Runtime.ImportModuleError` | The deployed code imports a package that isn't available. The current code needs only the standard library and `boto3` |
 | Enquiry saved but no confirmation | `SEND_CONFIRMATION` is `false`, the verdict was LOW, or SES rejected the send. See the `Confirmation email failed` log line |
+| Enquiry in DynamoDB but no notification email | SNS publish failed. Search the logs for `ERROR Notification failed`; the line includes the enquiry id |
 | Confirmation lands in junk | Check `Authentication-Results` in the message headers. If SPF, DKIM and DMARC pass, it is a reputation issue, not a setup fault |
 | Browser shows `static.cloudflareinsights.com` blocked | Unrelated to the form. It is Cloudflare's analytics script being blocked by the browser |
 
