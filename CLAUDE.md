@@ -34,4 +34,6 @@ There is no test suite. Check site changes on the staging preview, and Lambda ch
 
 ## Secrets
 
-Never commit `TURNSTILE_SECRET` or AWS credentials. The Turnstile site key and Function URLs are public.
+**This repo is public.** Anything committed, including history and commit messages, is visible to anyone.
+
+Never commit `TURNSTILE_SECRET`, AWS credentials, AWS account IDs or full ARNs (record only the resource name), or customer data. The Turnstile site key and Function URLs are public by design.
