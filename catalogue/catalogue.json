@@ -1,0 +1,33 @@
+{
+  "collections": [
+    { "id": "oud", "name": "Oud" },
+    { "id": "amber-musk", "name": "Amber and musk" },
+    { "id": "rose-floral", "name": "Rose and floral" },
+    { "id": "attar", "name": "Attar" }
+  ],
+  "products": [
+    {
+      "slug": "example-oud",
+      "name": "Example Oud",
+      "brand": "Example Brand",
+      "collection": "oud",
+      "notes": "Agarwood, saffron and smoked woods.",
+      "photo": "images/example-oud.webp",
+      "variants": [
+        { "type": "spray", "size_ml": 100, "price": 120, "in_stock": true },
+        { "type": "roller", "size_ml": 10, "price": 35, "in_stock": false }
+      ]
+    },
+    {
+      "slug": "example-attar",
+      "name": "Example Attar",
+      "brand": "Example Brand",
+      "collection": "attar",
+      "notes": "Rose, musk and sandalwood oil.",
+      "variants": [
+        { "type": "attar", "size_ml": 12, "in_stock": true }
+      ],
+      "hidden": true
+    }
+  ]
+}

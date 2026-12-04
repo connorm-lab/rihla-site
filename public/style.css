@@ -545,3 +545,95 @@ a:focus-visible {
     transition: none;
   }
 }
+/* Catalogue page: ruled rows, no cards */
+
+.catalogue-status {
+  color: var(--muted);
+  text-align: center;
+}
+
+.products,
+.variants {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.product:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.product-text {
+  grid-column: 2;
+}
+
+.product-photo {
+  width: 7rem;
+  height: 7rem;
+  object-fit: cover;
+}
+
+.product h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.65rem;
+  line-height: 1.2;
+}
+
+.product p {
+  margin: 0.2rem 0 0;
+}
+
+.product-brand,
+.product-notes {
+  color: var(--muted);
+}
+
+.variants {
+  margin-top: 0.75rem;
+}
+
+.variants .sold-out {
+  color: var(--muted);
+}
+
+.variants .stock {
+  margin-left: 0.75rem;
+  color: var(--brass);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 30rem) {
+  .product {
+    grid-template-columns: 5rem 1fr;
+    gap: 1rem;
+  }
+
+  .product-photo {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+
+.collections-link {
+  grid-column: 2;
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+}
+
+@media (min-width: 48rem) {
+  .collections-link {
+    margin-top: -1.5rem;
+  }
+}
