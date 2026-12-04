@@ -22,8 +22,8 @@ The page chooses by hostname. Both sets of values are committed, so nothing is s
 
 | Setting | Test | Production |
 |---|---|---|
-| `enquiryUrl` | `TODO test Function URL` | `TODO production Function URL` |
-| `turnstileSiteKey` | `1x00000000000000000000AA` | `TODO real site key (starts 0x4)` |
+| `enquiryUrl` | `https://g6giq2u7e72r4c7g7p5pyqzkoq0uvfie.lambda-url.ap-southeast-2.on.aws/` | `https://ejm2jkeurmikzjljplfrjcbbeu0vbjig.lambda-url.ap-southeast-2.on.aws/` |
+| `turnstileSiteKey` | `1x00000000000000000000AA` | `0x4AAAAAAGa9WYcCMc6py21c` |
 | Hostnames treated as production | n/a | `rihlafragrances.com.au`, `www.rihlafragrances.com.au` |
 
 The site key and Function URL are public. They are visible in page source.
@@ -95,7 +95,7 @@ DNS records (all in Cloudflare; copy exact values from the SES console):
 | DKIM (3 records) | CNAME | `<token>._domainkey.notify` | **DNS only**, not proxied |
 | MAIL FROM | MX | `mail.notify` | Points to SES's feedback address for the Region. Nothing else may use this name |
 | MAIL FROM SPF | TXT | `mail.notify` | Value given by SES |
-| DMARC | TXT | `_dmarc` | `TODO confirm one exists. If none, start with v=DMARC1; p=none; rua=mailto:hello@rihlafragrances.com.au` |
+| DMARC | TXT | `_dmarc` | Exists (checked 2026-12-04): `v=DMARC1; p=none; rua=mailto:dmarc@rihlafragrances.com.au; ruf=mailto:dmarc@rihlafragrances.com.au; sp=none; adkim=r; aspf=r`. It covers `notify` too |
 
 The main domain's own mail records (for the business mailboxes) are separate and must not be changed for this.
 
