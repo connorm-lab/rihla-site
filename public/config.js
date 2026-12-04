@@ -1,7 +1,7 @@
 const isProd = ["rihlafragrances.com.au", "www.rihlafragrances.com.au"].includes(location.hostname);
 
 // catalogueUrl: set CATALOGUE_DOMAIN to the CloudFront distribution's *.cloudfront.net domain.
-const CATALOGUE_DOMAIN = "";
+const CATALOGUE_DOMAIN = "dh9tdd43u746j.cloudfront.net";
 
 window.RIHLA_CONFIG = isProd
   ? { enquiryUrl: "https://ejm2jkeurmikzjljplfrjcbbeu0vbjig.lambda-url.ap-southeast-2.on.aws/",
