@@ -9,7 +9,7 @@
   - `slug`: unique, lowercase, hyphens only.
   - `name`, `brand`, `notes`: shown as text.
   - `collection`: a collection `id`. Products with an unknown collection are not shown.
-  - `photo` (optional): a path in the bucket, relative to the JSON file, such as `images/example-oud.webp`.
+  - `photo` (optional): a path in the bucket, relative to the JSON file, such as `images/sultan-35ml.webp`. Photos are 600 × 800 portrait WebP, named `<slug>-<roller|35ml|50ml>.webp`.
   - `variants`: one per size and type.
     - `type`: `spray`, `roller` or `attar`.
     - `size_ml`: a number.

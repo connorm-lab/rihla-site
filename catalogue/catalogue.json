@@ -1,33 +1,427 @@
 {
   "collections": [
-    { "id": "oud", "name": "Oud" },
-    { "id": "amber-musk", "name": "Amber and musk" },
-    { "id": "rose-floral", "name": "Rose and floral" },
-    { "id": "attar", "name": "Attar" }
+    {
+      "id": "all",
+      "name": "Fragrances"
+    }
   ],
   "products": [
     {
-      "slug": "example-oud",
-      "name": "Example Oud",
-      "brand": "Example Brand",
-      "collection": "oud",
-      "notes": "Agarwood, saffron and smoked woods.",
-      "photo": "images/example-oud.webp",
+      "slug": "al-fares",
+      "name": "Al Fares",
+      "brand": "Al-Rehab",
+      "collection": "all",
       "variants": [
-        { "type": "spray", "size_ml": 100, "price": 120, "in_stock": true },
-        { "type": "roller", "size_ml": 10, "price": 35, "in_stock": false }
-      ]
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/al-fares-roller.webp"
     },
     {
-      "slug": "example-attar",
-      "name": "Example Attar",
-      "brand": "Example Brand",
-      "collection": "attar",
-      "notes": "Rose, musk and sandalwood oil.",
+      "slug": "ameer",
+      "name": "Ameer",
+      "brand": "Al-Rehab",
+      "collection": "all",
       "variants": [
-        { "type": "attar", "size_ml": 12, "in_stock": true }
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "in_stock": true
+        }
       ],
-      "hidden": true
+      "photo": "images/ameer-50ml.webp"
+    },
+    {
+      "slug": "aseel",
+      "name": "Aseel",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        },
+        {
+          "type": "spray",
+          "size_ml": 35,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/aseel-35ml.webp"
+    },
+    {
+      "slug": "bakhour",
+      "name": "Bakhour",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/bakhour-roller.webp"
+    },
+    {
+      "slug": "balkis",
+      "name": "Balkis",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/balkis-roller.webp"
+    },
+    {
+      "slug": "blue-night",
+      "name": "Blue Night",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/blue-night-50ml.webp"
+    },
+    {
+      "slug": "blue",
+      "name": "Blue",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/blue-roller.webp"
+    },
+    {
+      "slug": "choco-musk",
+      "name": "Choco Musk",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/choco-musk-50ml.webp"
+    },
+    {
+      "slug": "choco-musk-marshmallow",
+      "name": "Choco Musk Marshmallow",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/choco-musk-marshmallow-roller.webp"
+    },
+    {
+      "slug": "clever-man",
+      "name": "Clever Man",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/clever-man-50ml.webp"
+    },
+    {
+      "slug": "dalal",
+      "name": "Dalal",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/dalal-roller.webp"
+    },
+    {
+      "slug": "dehn-al-oud",
+      "name": "Dehn Al Oud",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/dehn-al-oud-roller.webp"
+    },
+    {
+      "slug": "dhikra",
+      "name": "Dhikra",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/dhikra-50ml.webp"
+    },
+    {
+      "slug": "five-stars",
+      "name": "Five Stars",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/five-stars-50ml.webp"
+    },
+    {
+      "slug": "lord",
+      "name": "Lord",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/lord-roller.webp"
+    },
+    {
+      "slug": "love-apple",
+      "name": "Love Apple",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/love-apple-50ml.webp"
+    },
+    {
+      "slug": "musk-makkah",
+      "name": "Musk Makkah",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/musk-makkah-roller.webp"
+    },
+    {
+      "slug": "oud-and-rose",
+      "name": "Oud & Rose",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        },
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/oud-and-rose-50ml.webp"
+    },
+    {
+      "slug": "red-rose",
+      "name": "Red Rose",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/red-rose-roller.webp"
+    },
+    {
+      "slug": "rio",
+      "name": "Rio",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/rio-50ml.webp"
+    },
+    {
+      "slug": "saat-safa",
+      "name": "Saat Safa",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/saat-safa-roller.webp"
+    },
+    {
+      "slug": "sabaya",
+      "name": "Sabaya",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/sabaya-roller.webp"
+    },
+    {
+      "slug": "sultan",
+      "name": "Sultan",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        },
+        {
+          "type": "spray",
+          "size_ml": 35,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/sultan-35ml.webp"
+    },
+    {
+      "slug": "sultan-al-oud",
+      "name": "Sultan Al Oud",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/sultan-al-oud-roller.webp"
+    },
+    {
+      "slug": "superman",
+      "name": "Superman",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        },
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/superman-50ml.webp"
+    },
+    {
+      "slug": "white-horse",
+      "name": "White Horse",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/white-horse-50ml.webp"
+    },
+    {
+      "slug": "white-musk",
+      "name": "White Musk",
+      "brand": "Al-Rehab",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/white-musk-roller.webp"
+    },
+    {
+      "slug": "yara",
+      "name": "Yara",
+      "brand": "Ard Al-Zaafaran",
+      "collection": "all",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 10,
+          "in_stock": true
+        },
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "in_stock": true
+        }
+      ],
+      "photo": "images/yara-50ml.webp"
     }
   ]
 }

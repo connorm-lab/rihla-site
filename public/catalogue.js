@@ -28,8 +28,8 @@
       img.src = new URL(p.photo, baseUrl).href;
       img.alt = p.name;
       img.loading = "lazy";
-      img.width = 400;
-      img.height = 400;
+      img.width = 600;
+      img.height = 800;
       item.append(img);
     }
 
