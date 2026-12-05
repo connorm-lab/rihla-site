@@ -444,6 +444,7 @@
         {
           "type": "roller",
           "size_ml": 10,
+          "price": 15,
           "in_stock": true
         },
         {
