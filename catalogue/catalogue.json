@@ -15,6 +15,7 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         }
       ],
@@ -29,6 +30,7 @@
         {
           "type": "spray",
           "size_ml": 50,
+          "price": 30,
           "in_stock": true
         }
       ],
@@ -43,11 +45,13 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         },
         {
           "type": "spray",
           "size_ml": 35,
+          "price": 25,
           "in_stock": true
         }
       ],
@@ -62,6 +66,7 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         }
       ],
@@ -76,6 +81,7 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         }
       ],
@@ -90,6 +96,7 @@
         {
           "type": "spray",
           "size_ml": 50,
+          "price": 30,
           "in_stock": true
         }
       ],
@@ -104,6 +111,7 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         }
       ],
@@ -118,6 +126,7 @@
         {
           "type": "spray",
           "size_ml": 50,
+          "price": 30,
           "in_stock": true
         }
       ],
@@ -132,6 +141,7 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         }
       ],
@@ -146,6 +156,7 @@
         {
           "type": "spray",
           "size_ml": 50,
+          "price": 30,
           "in_stock": true
         }
       ],
@@ -160,6 +171,7 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         }
       ],
@@ -174,6 +186,7 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         }
       ],
@@ -188,6 +201,7 @@
         {
           "type": "spray",
           "size_ml": 50,
+          "price": 30,
           "in_stock": true
         }
       ],
@@ -202,6 +216,7 @@
         {
           "type": "spray",
           "size_ml": 50,
+          "price": 30,
           "in_stock": true
         }
       ],
@@ -216,6 +231,7 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         }
       ],
@@ -230,6 +246,7 @@
         {
           "type": "spray",
           "size_ml": 50,
+          "price": 30,
           "in_stock": true
         }
       ],
@@ -244,6 +261,7 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         }
       ],
@@ -258,11 +276,13 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         },
         {
           "type": "spray",
           "size_ml": 50,
+          "price": 30,
           "in_stock": true
         }
       ],
@@ -277,6 +297,7 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         }
       ],
@@ -291,6 +312,7 @@
         {
           "type": "spray",
           "size_ml": 50,
+          "price": 30,
           "in_stock": true
         }
       ],
@@ -305,6 +327,7 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         }
       ],
@@ -319,6 +342,7 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         }
       ],
@@ -333,11 +357,13 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         },
         {
           "type": "spray",
           "size_ml": 35,
+          "price": 25,
           "in_stock": true
         }
       ],
@@ -352,6 +378,7 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         }
       ],
@@ -366,11 +393,13 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         },
         {
           "type": "spray",
           "size_ml": 50,
+          "price": 30,
           "in_stock": true
         }
       ],
@@ -385,6 +414,7 @@
         {
           "type": "spray",
           "size_ml": 50,
+          "price": 30,
           "in_stock": true
         }
       ],
@@ -399,6 +429,7 @@
         {
           "type": "roller",
           "size_ml": 6,
+          "price": 12,
           "in_stock": true
         }
       ],
@@ -418,6 +449,7 @@
         {
           "type": "spray",
           "size_ml": 50,
+          "price": 30,
           "in_stock": true
         }
       ],
