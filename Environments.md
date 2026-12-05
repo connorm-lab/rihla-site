@@ -28,6 +28,14 @@ The page chooses by hostname. Both sets of values are committed, so nothing is s
 
 The site key and Function URL are public. They are visible in page source.
 
+### Catalogue
+
+| Setting | Test | Production |
+|---|---|---|
+| `catalogueUrl` | `https://dh9tdd43u746j.cloudfront.net/test/catalogue.json` | `https://dh9tdd43u746j.cloudfront.net/catalogue.json` |
+
+Both read the same S3 bucket through the same CloudFront distribution. The CloudFront domain is public. The distribution ID, bucket policy and account details are not recorded here. See [docs/catalogue/architecture.md](docs/catalogue/architecture.md).
+
 ## Cloudflare Turnstile
 
 | | Test | Production |

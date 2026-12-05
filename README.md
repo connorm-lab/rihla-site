@@ -41,6 +41,7 @@ AWS Lambda Function URL  (Python 3.14, ap-southeast-2)
 │   ├── contact.html         Enquiry form
 │   ├── events.html          Events
 │   ├── how-to-order.html    How to order
+│   ├── catalogue.html, catalogue.js   Product catalogue, drawn from JSON in S3
 │   ├── 404.html             Not-found page
 │   ├── style.css            All site styles (including the form)
 │   ├── config.js            Chooses test or production form settings by hostname
@@ -48,6 +49,8 @@ AWS Lambda Function URL  (Python 3.14, ap-southeast-2)
 │   ├── _redirects           Cloudflare redirect rules
 │   ├── robots.txt
 │   └── sitemap.xml
+├── catalogue/               Source JSON, data format and photo converter for the product catalogue
+├── docs/                    Operations docs (catalogue architecture, updating, commands, setup, troubleshooting)
 ├── backend/
 │   └── lambda_function.py   Source of truth for the enquiry Lambda
 ├── wrangler.jsonc           Cloudflare Worker config (serves ./public, 404 handling)
@@ -139,6 +142,8 @@ Also worth watching: SES bounce and complaint rates, and the `emailCheck` values
 | Change the confirmation wording | Edit `send_confirmation` in `backend/lambda_function.py`, paste into the Lambda, Deploy. |
 | Allow a new website origin | Lambda, Configuration, Function URL, Edit, add it to CORS **Allow origin**. Don't also add CORS headers in the code; duplicates make browsers reject the response. |
 | Rotate the Turnstile secret | Create or roll the secret in the Cloudflare Turnstile dashboard, then update `TURNSTILE_SECRET` on the Lambda. |
+| Mark items out of stock or back in | See [docs/catalogue/stock-update.md](docs/catalogue/stock-update.md). |
+| Change prices, photos or add products | See [docs/catalogue/updating.md](docs/catalogue/updating.md). Upload with `--cache-control "max-age=300"`. |
 | Read enquiries | DynamoDB console, the table, Explore table items. |
 | See why something failed | Lambda, Monitor, View CloudWatch logs. |
 | Check if an address was suppressed | SES, Configuration, Suppression list. |
@@ -168,7 +173,7 @@ Also worth watching: SES bounce and complaint rates, and the `emailCheck` values
 
 1. Rebuild the backend in Terraform with a least-privilege execution role (backlog)
 2. Backups for the enquiries table
-3. Catalogue and stock data in DynamoDB with a small read API
+3. Catalogue data in S3 behind CloudFront (done; see [docs](docs/README.md)). A DynamoDB-backed version could follow if stock needs to change often
 4. Private admin page for viewing and marking enquiries
 5. AI-drafted replies for review (never sent automatically)
 

@@ -1,0 +1,1113 @@
+{
+  "products": [
+    {
+      "slug": "aarzoo",
+      "name": "Aarzoo",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/aarzoo-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "al-fares",
+      "name": "Al Fares",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/al-fares-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "alf-anjum",
+      "name": "Alf Anjum",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/alf-anjum-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "alf-layla",
+      "name": "Alf Layla",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/alf-layla-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "alyoum",
+      "name": "Alyoum",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/alyoum-50ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "ameer",
+      "name": "Ameer",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": false,
+          "photo": "images/ameer-50ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "aroosah",
+      "name": "Aroosah",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/aroosah-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "aseel",
+      "name": "Aseel",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": false,
+          "photo": "images/aseel-roller.webp"
+        },
+        {
+          "type": "spray",
+          "size_ml": 35,
+          "price": 25,
+          "in_stock": true,
+          "photo": "images/aseel-35ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "autumn-bliss",
+      "name": "Autumn Bliss",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/autumn-bliss-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "bakhour",
+      "name": "Bakhour",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/bakhour-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "balkis",
+      "name": "Balkis",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/balkis-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "black-mushk",
+      "name": "Black Mushk",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/black-mushk-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "blue",
+      "name": "Blue",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": false,
+          "photo": "images/blue-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "blue-night",
+      "name": "Blue Night",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": false,
+          "photo": "images/blue-night-50ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "chiraag",
+      "name": "Chiraag",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/chiraag-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "choco-musk",
+      "name": "Choco Musk",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/choco-musk-roller.webp"
+        },
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/choco-musk-50ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "choco-musk-marshmallow",
+      "name": "Choco Musk Marshmallow",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": false,
+          "photo": "images/choco-musk-marshmallow-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "clever-man",
+      "name": "Clever Man",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": false,
+          "photo": "images/clever-man-50ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "dalal",
+      "name": "Dalal",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": false,
+          "photo": "images/dalal-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "dehn-al-oud",
+      "name": "Dehn Al Oud",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/dehn-al-oud-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "dhikra",
+      "name": "Dhikra",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/dhikra-50ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "dubai-night",
+      "name": "Dubai Night",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/dubai-night-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "dubai-oud",
+      "name": "Dubai Oud",
+      "brand": "Nishaat",
+      "collection": "crystal",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 6,
+          "price": 40,
+          "in_stock": true,
+          "photo": "images/dubai-oud-6ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "five-stars",
+      "name": "Five Stars",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": false,
+          "photo": "images/five-stars-50ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "flame",
+      "name": "Flame",
+      "brand": "Nishaat",
+      "collection": "crystal",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 60,
+          "in_stock": true,
+          "photo": "images/flame-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "french-coffee",
+      "name": "French Coffee",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/french-coffee-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "gul-barg",
+      "name": "Gul Barg",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/gul-barg-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "gul-e-rana",
+      "name": "Gul e Rana",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/gul-e-rana-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "gulistaan",
+      "name": "Gulistaan",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/gulistaan-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "imperial-bliss",
+      "name": "Imperial Bliss",
+      "brand": "Nishaat",
+      "collection": "crystal",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 15,
+          "price": 80,
+          "in_stock": true,
+          "photo": "images/imperial-bliss-15ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "imperial-oud",
+      "name": "Imperial Oud",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/imperial-oud-50ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "inaayat",
+      "name": "Inaayat",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/inaayat-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "lord",
+      "name": "Lord",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/lord-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "love-apple",
+      "name": "Love Apple",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": false,
+          "photo": "images/love-apple-50ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "madeenah",
+      "name": "Madeenah",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/madeenah-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "mira",
+      "name": "Mira",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/mira-50ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "musk-makkah",
+      "name": "Musk Makkah",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/musk-makkah-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "oud-and-rose",
+      "name": "Oud & Rose",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/oud-and-rose-roller.webp"
+        },
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/oud-and-rose-50ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "oud-collection",
+      "name": "Oud Collection",
+      "brand": "Nishaat",
+      "collection": "crystal",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 6,
+          "price": 65,
+          "in_stock": true,
+          "photo": "images/oud-collection-6ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "oud-rubaab",
+      "name": "Oud Rubaab",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/oud-rubaab-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "oudy",
+      "name": "Oudy",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 35,
+          "price": 25,
+          "in_stock": true,
+          "photo": "images/oudy-35ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "randa",
+      "name": "Randa",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/randa-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "red-rose",
+      "name": "Red Rose",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/red-rose-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "rio",
+      "name": "Rio",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/rio-50ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "royal-mushk",
+      "name": "Royal Mushk",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/royal-mushk-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "saat-safa",
+      "name": "Saat Safa",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/saat-safa-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "sabaya",
+      "name": "Sabaya",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/sabaya-roller.webp"
+        },
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/sabaya-50ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "sacred-mushk",
+      "name": "Sacred Mushk",
+      "brand": "Nishaat",
+      "collection": "crystal",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 6,
+          "price": 40,
+          "in_stock": true,
+          "photo": "images/sacred-mushk-6ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "sacred-rose",
+      "name": "Sacred Rose",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/sacred-rose-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "sacred-stone",
+      "name": "Sacred Stone",
+      "brand": "Nishaat",
+      "collection": "crystal",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 6,
+          "price": 40,
+          "in_stock": true,
+          "photo": "images/sacred-stone-6ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "saffron-oud",
+      "name": "Saffron Oud",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/saffron-oud-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "sapphire",
+      "name": "Sapphire",
+      "brand": "Nishaat",
+      "collection": "crystal",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 6,
+          "price": 40,
+          "in_stock": true,
+          "photo": "images/sapphire-6ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "selfie",
+      "name": "Selfie",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/selfie-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "shadha",
+      "name": "Shadha",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/shadha-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "shah-naama",
+      "name": "Shah Naama",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/shah-naama-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "sigma",
+      "name": "Sigma",
+      "brand": "Nishaat",
+      "collection": "crystal",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 6,
+          "price": 40,
+          "in_stock": true,
+          "photo": "images/sigma-6ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "silk-mushk",
+      "name": "Silk Mushk",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/silk-mushk-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "suhaab",
+      "name": "Suhaab",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/suhaab-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "sukoot",
+      "name": "Sukoot",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/sukoot-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "sultan",
+      "name": "Sultan",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": false,
+          "photo": "images/sultan-roller.webp"
+        },
+        {
+          "type": "spray",
+          "size_ml": 35,
+          "price": 25,
+          "in_stock": true,
+          "photo": "images/sultan-35ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "sultan-al-oud",
+      "name": "Sultan Al Oud",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": false,
+          "photo": "images/sultan-al-oud-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "superman",
+      "name": "Superman",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/superman-roller.webp"
+        },
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/superman-50ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "susan",
+      "name": "Susan",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/susan-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "tabassum",
+      "name": "Tabassum",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/tabassum-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "velvet-oud",
+      "name": "Velvet Oud",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/velvet-oud-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "verve-no-1",
+      "name": "Verve No. 1",
+      "brand": "Nishaat",
+      "collection": "crystal",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 15,
+          "price": 50,
+          "in_stock": true,
+          "photo": "images/verve-no-1-15ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "wajdaan",
+      "name": "Wajdaan",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/wajdaan-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "white-horse",
+      "name": "White Horse",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": true,
+          "photo": "images/white-horse-roller.webp"
+        },
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/white-horse-50ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "white-mushk",
+      "name": "White Mushk",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/white-mushk-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "white-musk",
+      "name": "White Musk",
+      "brand": "Al-Rehab",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 6,
+          "price": 12,
+          "in_stock": false,
+          "photo": "images/white-musk-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "white-oud",
+      "name": "White Oud",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/white-oud-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "yara",
+      "name": "Yara",
+      "brand": "Ard Al-Zaafaran",
+      "variants": [
+        {
+          "type": "roller",
+          "size_ml": 10,
+          "price": 15,
+          "in_stock": true,
+          "photo": "images/yara-roller.webp"
+        },
+        {
+          "type": "spray",
+          "size_ml": 50,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/yara-50ml.webp"
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "classic",
+      "name": "Classic range"
+    },
+    {
+      "id": "crystal",
+      "name": "Crystal"
+    }
+  ]
+}
