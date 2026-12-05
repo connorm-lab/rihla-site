@@ -5,6 +5,7 @@ How to run the parts of the site that aren't plain HTML. The repository is publi
 | Doc | Read it when |
 |---|---|
 | [Catalogue architecture](catalogue/architecture.md) | You want to know how the catalogue page gets its data, or you're adding a domain |
+| [Stock update workflow](catalogue/stock-update.md) | You're back from an event and need to mark items out of stock, or back in |
 | [Updating the catalogue](catalogue/updating.md) | You're changing products, prices, stock or photos |
 | [Command reference](catalogue/commands.md) | You need the exact command: converting photos, uploading, invalidating, curl checks, the branch workflow |
 | [Setup runbook](catalogue/setup-runbook.md) | You're rebuilding the AWS side, or writing it as Terraform |

@@ -15,6 +15,21 @@ python3 catalogue/convert_photos.py originals/ images/
 
 Output is `<slug>-<roller|35ml|50ml>.webp`, 600 × 800 portrait, quality 80. Check the file names, then delete the originals so they don't take up space. Keep only the WebP files.
 
+## Change stock with the helper script
+
+Full workflow: [stock-update.md](stock-update.md). The commands:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/connorm-lab/rihla-site/main/catalogue/set_stock.py   # once
+aws s3 cp "s3://$BUCKET/catalogue.json" live.json
+python3 set_stock.py live.json find musk                       # list matches with their slug:size
+python3 set_stock.py live.json out white-musk:6 sabaya:50      # mark out of stock
+python3 set_stock.py live.json in  white-musk:6                # mark back in stock
+python3 set_stock.py live.json out-list                        # everything currently out
+aws s3 cp live.json "s3://$BUCKET/test/catalogue.json" --content-type application/json --cache-control "max-age=300"
+aws s3 cp live.json "s3://$BUCKET/catalogue.json"      --content-type application/json --cache-control "max-age=300"
+```
+
 ## Add new products without overwriting stock
 
 Stock flags are edited in the bucket copy, so the repo copy can fall behind. To add products safely, merge them into the live file instead of replacing it. In CloudShell, with the zip unpacked (it holds `additions.json`, `images/` and `merge_catalogue.py`):

@@ -28,6 +28,8 @@ Photos are 600 × 800 portrait WebP, named `<slug>-<roller|NNml>.webp`, for exam
 
 ## Marking a size out of stock
 
+The quickest way is `set_stock.py`, which flips the flags in the live file and says what changed. Full steps: `docs/catalogue/stock-update.md`. By hand:
+
 Find the product's `slug`, then change that size's `"in_stock": true` to `"in_stock": false`. The page then shows "Out of stock" beside that size. Change it back to `true` when it's restocked. To take a whole product off the page, add `"hidden": true`.
 
 Then commit, and upload as below. The change shows within five minutes.

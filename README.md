@@ -142,7 +142,8 @@ Also worth watching: SES bounce and complaint rates, and the `emailCheck` values
 | Change the confirmation wording | Edit `send_confirmation` in `backend/lambda_function.py`, paste into the Lambda, Deploy. |
 | Allow a new website origin | Lambda, Configuration, Function URL, Edit, add it to CORS **Allow origin**. Don't also add CORS headers in the code; duplicates make browsers reject the response. |
 | Rotate the Turnstile secret | Create or roll the secret in the Cloudflare Turnstile dashboard, then update `TURNSTILE_SECRET` on the Lambda. |
-| Change stock, prices or photos | See [docs/catalogue/updating.md](docs/catalogue/updating.md). Upload with `--cache-control "max-age=300"`. |
+| Mark items out of stock or back in | See [docs/catalogue/stock-update.md](docs/catalogue/stock-update.md). |
+| Change prices, photos or add products | See [docs/catalogue/updating.md](docs/catalogue/updating.md). Upload with `--cache-control "max-age=300"`. |
 | Read enquiries | DynamoDB console, the table, Explore table items. |
 | See why something failed | Lambda, Monitor, View CloudWatch logs. |
 | Check if an address was suppressed | SES, Configuration, Suppression list. |

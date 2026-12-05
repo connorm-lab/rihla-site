@@ -4,6 +4,8 @@ For the field-by-field data format, see [`catalogue/README.md`](../../catalogue/
 
 ## Cheat sheet: change stock
 
+For the full step-by-step workflow, including the helper script that flips the flags for you, see [Stock update workflow](stock-update.md). The short version:
+
 1. Open `catalogue/catalogue.json`. Find the product by its `slug` and the size by `size_ml`.
 2. Change `"in_stock": true` to `false`, or back. Use `true` and `false` without quotes.
 3. Check the file is valid, then upload:
