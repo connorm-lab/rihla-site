@@ -58,8 +58,8 @@
     const products = (data.products || [])
       .filter((p) => !p.hidden && p.name && Array.isArray(p.variants))
       .sort((a, b) => a.name.localeCompare(b.name, "en-AU"));
-    let shown = 0;
 
+    const groups = [];
     for (const s of SECTIONS) {
       const list = el("ul", "products");
       for (const p of products) {
@@ -68,21 +68,65 @@
           .sort((a, b) => a.size_ml - b.size_ml);
         if (variants.length) list.append(renderProduct(p, variants, baseUrl));
       }
-      if (!list.children.length) continue;
-
-      const section = el("section", "info collection");
-      section.id = s.id;
-      section.append(el("h2", null, s.name));
-      section.append(list);
-      root.append(section);
-      shown += list.children.length;
+      if (list.children.length) groups.push({ section: s, list });
     }
 
-    if (shown) {
-      status.remove();
-    } else {
+    if (!groups.length) {
       status.textContent = "New stock is on its way. Message us to ask what's available.";
+      return;
     }
+    status.remove();
+
+    const tablist = el("div", "tabs");
+    tablist.setAttribute("role", "tablist");
+    tablist.setAttribute("aria-label", "Type of fragrance");
+    root.append(tablist);
+
+    const tabs = groups.map((g, i) => {
+      const { section, list } = g;
+      const tab = el("button", "tab", section.name + " (" + list.children.length + ")");
+      tab.type = "button";
+      tab.id = "tab-" + section.id;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", "panel-" + section.id);
+
+      const panel = el("section", "tab-panel");
+      panel.id = "panel-" + section.id;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.tabIndex = 0;
+      panel.append(list);
+
+      tablist.append(tab);
+      root.append(panel);
+      return { tab, panel };
+    });
+
+    function select(index, focus) {
+      tabs.forEach((t, i) => {
+        const on = i === index;
+        t.tab.setAttribute("aria-selected", on ? "true" : "false");
+        t.tab.tabIndex = on ? 0 : -1;
+        t.panel.hidden = !on;
+      });
+      if (focus) tabs[index].tab.focus();
+      history.replaceState(null, "", "#" + groups[index].section.id);
+    }
+
+    tabs.forEach((t, i) => {
+      t.tab.addEventListener("click", () => select(i, false));
+      t.tab.addEventListener("keydown", (e) => {
+        const last = tabs.length - 1;
+        const keys = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + last) % tabs.length, Home: 0, End: last };
+        if (e.key in keys) {
+          e.preventDefault();
+          select(keys[e.key], true);
+        }
+      });
+    });
+
+    const fromHash = groups.findIndex((g) => "#" + g.section.id === location.hash);
+    select(fromHash >= 0 ? fromHash : 0, false);
   }
 
   const url = window.RIHLA_CONFIG && RIHLA_CONFIG.catalogueUrl;
