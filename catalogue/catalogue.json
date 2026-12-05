@@ -1,6 +1,21 @@
 {
   "products": [
     {
+      "slug": "aarzoo",
+      "name": "Aarzoo",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/aarzoo-12ml.webp"
+        }
+      ]
+    },
+    {
       "slug": "al-fares",
       "name": "Al Fares",
       "brand": "Al-Rehab",
@@ -11,6 +26,21 @@
           "price": 12,
           "in_stock": true,
           "photo": "images/al-fares-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "alf-layla",
+      "name": "Alf Layla",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/alf-layla-12ml.webp"
         }
       ]
     },
@@ -78,6 +108,21 @@
       ]
     },
     {
+      "slug": "autumn-bliss",
+      "name": "Autumn Bliss",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/autumn-bliss-12ml.webp"
+        }
+      ]
+    },
+    {
       "slug": "bakhour",
       "name": "Bakhour",
       "brand": "Al-Rehab",
@@ -102,6 +147,21 @@
           "price": 12,
           "in_stock": true,
           "photo": "images/balkis-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "black-mushk",
+      "name": "Black Mushk",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/black-mushk-12ml.webp"
         }
       ]
     },
@@ -225,6 +285,21 @@
       ]
     },
     {
+      "slug": "dubai-night",
+      "name": "Dubai Night",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/dubai-night-12ml.webp"
+        }
+      ]
+    },
+    {
       "slug": "five-stars",
       "name": "Five Stars",
       "brand": "Al-Rehab",
@@ -239,6 +314,21 @@
       ]
     },
     {
+      "slug": "flame",
+      "name": "Flame",
+      "brand": "Nishaat",
+      "collection": "crystal",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 60,
+          "in_stock": true,
+          "photo": "images/flame-12ml.webp"
+        }
+      ]
+    },
+    {
       "slug": "french-coffee",
       "name": "French Coffee",
       "brand": "Al-Rehab",
@@ -249,6 +339,21 @@
           "price": 12,
           "in_stock": true,
           "photo": "images/french-coffee-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "imperial-bliss",
+      "name": "Imperial Bliss",
+      "brand": "Nishaat",
+      "collection": "crystal",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 15,
+          "price": 80,
+          "in_stock": true,
+          "photo": "images/imperial-bliss-15ml.webp"
         }
       ]
     },
@@ -344,6 +449,21 @@
       ]
     },
     {
+      "slug": "oud-rubaab",
+      "name": "Oud Rubaab",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/oud-rubaab-12ml.webp"
+        }
+      ]
+    },
+    {
       "slug": "oudy",
       "name": "Oudy",
       "brand": "Al-Rehab",
@@ -435,6 +555,66 @@
       ]
     },
     {
+      "slug": "sacred-mushk",
+      "name": "Sacred Mushk",
+      "brand": "Nishaat",
+      "collection": "crystal",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 6,
+          "price": 40,
+          "in_stock": true,
+          "photo": "images/sacred-mushk-6ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "sacred-stone",
+      "name": "Sacred Stone",
+      "brand": "Nishaat",
+      "collection": "crystal",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 6,
+          "price": 40,
+          "in_stock": true,
+          "photo": "images/sacred-stone-6ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "sapphire",
+      "name": "Sapphire",
+      "brand": "Nishaat",
+      "collection": "crystal",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 6,
+          "price": 40,
+          "in_stock": true,
+          "photo": "images/sapphire-6ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "selfie",
+      "name": "Selfie",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/selfie-12ml.webp"
+        }
+      ]
+    },
+    {
       "slug": "shadha",
       "name": "Shadha",
       "brand": "Al-Rehab",
@@ -445,6 +625,36 @@
           "price": 12,
           "in_stock": true,
           "photo": "images/shadha-roller.webp"
+        }
+      ]
+    },
+    {
+      "slug": "shah-naama",
+      "name": "Shah Naama",
+      "brand": "Nishaat",
+      "collection": "classic",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 12,
+          "price": 30,
+          "in_stock": true,
+          "photo": "images/shah-naama-12ml.webp"
+        }
+      ]
+    },
+    {
+      "slug": "sigma",
+      "name": "Sigma",
+      "brand": "Nishaat",
+      "collection": "crystal",
+      "variants": [
+        {
+          "type": "attar",
+          "size_ml": 6,
+          "price": 40,
+          "in_stock": true,
+          "photo": "images/sigma-6ml.webp"
         }
       ]
     },
@@ -573,6 +783,16 @@
           "photo": "images/yara-50ml.webp"
         }
       ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "classic",
+      "name": "Classic range"
+    },
+    {
+      "id": "crystal",
+      "name": "Crystal"
     }
   ]
 }

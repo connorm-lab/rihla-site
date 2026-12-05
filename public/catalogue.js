@@ -59,16 +59,30 @@
       .filter((p) => !p.hidden && p.name && Array.isArray(p.variants))
       .sort((a, b) => a.name.localeCompare(b.name, "en-AU"));
 
+    const known = new Set((data.collections || []).map((c) => c.id));
+    const inCollection = (p) => p.collection && known.has(p.collection);
+
+    // Products without a collection are grouped by type. Products with one get a tab of their own.
     const groups = [];
     for (const s of SECTIONS) {
       const list = el("ul", "products");
       for (const p of products) {
+        if (inCollection(p)) continue;
         const variants = p.variants
           .filter((v) => s.types.includes(v.type))
           .sort((a, b) => a.size_ml - b.size_ml);
         if (variants.length) list.append(renderProduct(p, variants, baseUrl));
       }
       if (list.children.length) groups.push({ section: s, list });
+    }
+    for (const c of data.collections || []) {
+      const list = el("ul", "products");
+      for (const p of products) {
+        if (p.collection !== c.id) continue;
+        const variants = p.variants.slice().sort((a, b) => a.size_ml - b.size_ml);
+        if (variants.length) list.append(renderProduct(p, variants, baseUrl));
+      }
+      if (list.children.length) groups.push({ section: { id: c.id, name: c.name }, list });
     }
 
     if (!groups.length) {

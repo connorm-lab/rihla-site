@@ -37,7 +37,7 @@ One bucket serves both environments, separated by path:
 | Production | `rihlafragrances.com.au`, `www.rihlafragrances.com.au` | `/catalogue.json` | `/images/` |
 | Test | previews and anything else | `/test/catalogue.json` | `/test/images/` |
 
-`config.js` builds both URLs from `CATALOGUE_DOMAIN`. Photo paths in the JSON are relative to the JSON file, so the same file works in both places as long as the images are uploaded to both.
+`config.js` builds both URLs from `CATALOGUE_DOMAIN`. The page shows one tab per group: Sprays and Rollers for products without a collection, then one tab for each collection in the JSON (for example a second brand's ranges). Photo paths in the JSON are relative to the JSON file, so the same file works in both places as long as the images are uploaded to both.
 
 ## Why it is built this way
 

@@ -15,6 +15,23 @@ python3 catalogue/convert_photos.py originals/ images/
 
 Output is `<slug>-<roller|35ml|50ml>.webp`, 600 × 800 portrait, quality 80. Check the file names, then delete the originals so they don't take up space. Keep only the WebP files.
 
+## Add new products without overwriting stock
+
+Stock flags are edited in the bucket copy, so the repo copy can fall behind. To add products safely, merge them into the live file instead of replacing it. In CloudShell, with the zip unpacked (it holds `additions.json`, `images/` and `merge_catalogue.py`):
+
+```bash
+BUCKET=<BUCKET>
+aws s3 cp "s3://$BUCKET/test/catalogue.json" live.json          # the current file, with current stock
+python3 merge_catalogue.py live.json additions.json merged.json # keeps every existing in_stock value
+python3 -m json.tool merged.json > /dev/null && echo valid
+aws s3 sync images "s3://$BUCKET/test/images" --content-type image/webp --cache-control "max-age=86400"
+aws s3 cp merged.json "s3://$BUCKET/test/catalogue.json" --content-type application/json --cache-control "max-age=300"
+```
+
+Check the preview, then repeat the `sync` and `cp` against the production paths (`s3://$BUCKET/images` and `s3://$BUCKET/catalogue.json`), merging against `s3://$BUCKET/catalogue.json` for production.
+
+To keep the repo in step afterwards, download the live file over `catalogue/catalogue.json` and commit it.
+
 ## Upload photos and JSON
 
 From CloudShell, use **Actions, Upload file** to send a zip, then:

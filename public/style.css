@@ -554,8 +554,9 @@ a:focus-visible {
 
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 2.5rem;
+  gap: 0 1.75rem;
   margin-bottom: 2.5rem;
   border-bottom: 1px solid var(--rule);
 }

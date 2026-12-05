@@ -4,9 +4,10 @@
 
 ## Format
 
-`products` holds one entry per scent:
+`collections` (optional) lists named groups, in tab order: `{ "id": "classic", "name": "Classic range" }`. `products` holds one entry per scent:
 
 - `slug`: unique, lowercase, hyphens only.
+- `collection` (optional): the `id` of a collection. The product then appears in that collection's tab, whatever its sizes. Without it, the product is grouped by type (Sprays or Rollers).
 - `name`, `brand`: shown as text. `notes` (optional) is shown below the brand.
 - `variants`: one per size.
   - `type`: `spray`, `roller` or `attar`.
@@ -17,9 +18,13 @@
 - `photo` (optional): used when a variant has no photo of its own.
 - `hidden` (optional): `true` keeps the product off the page, for drafts.
 
-The page has two sections, Sprays and Rollers (`roller` and `attar`). A scent sold in both appears in each section with that section's sizes and photo. Products are listed by name, and each shows its brand, so several brands can share the page.
+The page has a tab for each group: Sprays and Rollers first (for products with no `collection`; `roller` and `attar` sizes go under Rollers), then one tab per collection that has products. A scent sold as both a spray and a roller appears in each tab with that tab's sizes and photo. Products are listed by name, and each shows its brand, so several brands can share the page.
 
-Photos are 600 × 800 portrait WebP, named `<slug>-<roller|35ml|50ml>.webp`.
+Photos are 600 × 800 portrait WebP, named `<slug>-<roller|NNml>.webp`, for example `sultan-35ml.webp` or `selfie-12ml.webp`. `convert_photos.py` makes them.
+
+## Adding products without touching stock
+
+`merge_catalogue.py` adds new products and collections to the live file and leaves every existing size, price and `in_stock` value as it is. See `docs/catalogue/commands.md`.
 
 ## Marking a size out of stock
 

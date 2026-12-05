@@ -3,8 +3,9 @@
 
 Usage: python3 catalogue/convert_photos.py INPUT_DIR OUTPUT_DIR
 
-Name each input like "Sultan Al Oud.jpg" (a 6 ml roller), "Sultan 35ml.jpg" or
-"Sultan 50ml.jpg". The output is <slug>-<roller|35ml|50ml>.webp, 600 x 800
+Name each input like "Sultan Al Oud.jpg" (a 6 ml roller), or with the size,
+such as "Sultan 35ml.jpg" or "Selfie 12ml.jpg". The output is
+<slug>-<roller|NNml>.webp, for example sultan-35ml.webp, 600 x 800
 portrait (3:4), centre-cropped, WebP quality 80. Needs Pillow (pip install pillow).
 """
 import os
@@ -17,7 +18,7 @@ WIDTH, HEIGHT, QUALITY = 600, 800, 80
 
 
 def output_name(stem):
-    m = re.match(r"(.*?)\s+(35|50)ml$", stem)
+    m = re.match(r"(.*?)\s+(\d+)ml$", stem)
     base, kind = (m.group(1), m.group(2) + "ml") if m else (stem, "roller")
     slug = re.sub(r"[^a-z0-9]+", "-", base.lower().replace("&", "and")).strip("-")
     return f"{slug}-{kind}.webp"
