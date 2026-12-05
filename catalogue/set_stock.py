@@ -4,8 +4,13 @@
 Usage:
   python3 set_stock.py FILE out ITEM [ITEM ...]   mark sizes out of stock
   python3 set_stock.py FILE in  ITEM [ITEM ...]   mark sizes back in stock
+  python3 set_stock.py FILE copy-from OTHER.json  copy in_stock from OTHER for every size it lists
   python3 set_stock.py FILE find TEXT             list products whose name or slug contains TEXT
   python3 set_stock.py FILE out-list              list everything currently out of stock
+
+copy-from applies the stock flags in another file (for example an edited
+additions.json) to FILE. It only touches sizes that OTHER lists, matched by slug,
+size and type, so products that aren't in OTHER are left alone.
 
 An ITEM is SLUG:SIZE, for example sabaya:50 or white-musk:6 (the size in ml).
 A product with only one size can be given as just SLUG. If the same size exists
@@ -53,6 +58,35 @@ def main():
                 for v in p["variants"]:
                     state = "in stock" if v["in_stock"] else "OUT of stock"
                     print(f"{p['slug']}:{v['size_ml']}  {label(p, v)}  {state}")
+        return
+
+    if cmd == "copy-from":
+        if len(args) != 1:
+            sys.exit(__doc__)
+        with open(args[0]) as f:
+            other = json.load(f)
+        by_key = {(p["slug"], v["size_ml"], v["type"]): (p, v) for p in products for v in p["variants"]}
+        changed = same = 0
+        missing = []
+        for op in other["products"]:
+            for ov in op["variants"]:
+                hit = by_key.get((op["slug"], ov["size_ml"], ov["type"]))
+                if hit is None:
+                    missing.append(f"{op['slug']}:{ov['size_ml']}")
+                    continue
+                p, v = hit
+                if v["in_stock"] == ov["in_stock"]:
+                    same += 1
+                else:
+                    v["in_stock"] = ov["in_stock"]
+                    changed += 1
+                    print(f"{'IN STOCK' if ov['in_stock'] else 'OUT'}  {label(p, v)}")
+        for m in missing:
+            print(f"not in {path}: {m}")
+        with open(path, "w") as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        print(f"{changed} changed, {same} already matched, {len(missing)} not found")
         return
 
     if cmd == "out-list":

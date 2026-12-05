@@ -26,6 +26,7 @@ python3 set_stock.py live.json find musk                       # list matches wi
 python3 set_stock.py live.json out white-musk:6 sabaya:50      # mark out of stock
 python3 set_stock.py live.json in  white-musk:6                # mark back in stock
 python3 set_stock.py live.json out-list                        # everything currently out
+python3 set_stock.py live.json copy-from additions.json        # copy in_stock flags from another file, only for sizes it lists
 aws s3 cp live.json "s3://$BUCKET/test/catalogue.json" --content-type application/json --cache-control "max-age=300"
 aws s3 cp live.json "s3://$BUCKET/catalogue.json"      --content-type application/json --cache-control "max-age=300"
 ```

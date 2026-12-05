@@ -69,6 +69,20 @@ To see everything that is currently out of stock, so you know what to restock:
 python3 set_stock.py live.json out-list
 ```
 
+## Apply stock flags from another file
+
+If you've set `in_stock` flags in a separate file, such as an edited `additions.json` for a new batch, copy them onto the live file with `copy-from`. It changes only the sizes that file lists (matched by slug, size and type), and leaves every other product alone.
+
+```bash
+BUCKET=<BUCKET>
+aws s3 cp "s3://$BUCKET/test/catalogue.json" live.json        # use catalogue.json (no test/) for production
+python3 set_stock.py live.json copy-from additions.json       # additions.json is your edited file, uploaded to CloudShell
+python3 -m json.tool live.json > /dev/null && echo valid
+aws s3 cp live.json "s3://$BUCKET/test/catalogue.json" --content-type application/json --cache-control "max-age=300"
+```
+
+It prints a line for each flag that changed, then a count such as `3 changed, 32 already matched, 0 not found`. Any size in your file that isn't in the live file is listed as `not in live.json`. For production, repeat with `s3://$BUCKET/catalogue.json` in both the download and the upload.
+
 ## Editing by hand instead
 
 If you'd rather not use the script, `nano live.json` works. Press **Ctrl+W** to search for the product's name, change `"in_stock": true` to `false` (or back) on the right size, then **Ctrl+O**, **Enter** and **Ctrl+X** to save and leave. Use a bare `true` or `false`, without quotes. Then do steps 5 to 7.
