@@ -1,7 +1,6 @@
 (function () {
   const root = document.getElementById("catalogue");
   const status = document.getElementById("catalogue-status");
-  const TYPES = { spray: "Spray", roller: "Roller", attar: "Attar" };
   const money = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD", minimumFractionDigits: 0 });
 
   function el(tag, className, text) {
@@ -11,21 +10,26 @@
     return node;
   }
 
+  const SECTIONS = [
+    { id: "sprays", name: "Sprays", types: ["spray"] },
+    { id: "rollers", name: "Rollers", types: ["roller", "attar"] },
+  ];
+
   function variantText(v) {
     const parts = [];
-    const type = TYPES[v.type];
-    if (type) parts.push(type);
     if (typeof v.size_ml === "number") parts.push(v.size_ml + " ml");
     if (typeof v.price === "number") parts.push(money.format(v.price));
     return parts.join(", ");
   }
 
-  function renderProduct(p, baseUrl) {
+  function renderProduct(p, variants, baseUrl) {
     const item = el("li", "product");
 
-    if (typeof p.photo === "string" && p.photo) {
+    const withPhoto = variants.find((v) => typeof v.photo === "string" && v.photo);
+    const photo = withPhoto ? withPhoto.photo : p.photo;
+    if (typeof photo === "string" && photo) {
       const img = el("img", "product-photo");
-      img.src = new URL(p.photo, baseUrl).href;
+      img.src = new URL(photo, baseUrl).href;
       img.alt = p.name;
       img.loading = "lazy";
       img.width = 600;
@@ -38,39 +42,40 @@
     if (p.brand) text.append(el("p", "product-brand", p.brand));
     if (p.notes) text.append(el("p", "product-notes", p.notes));
 
-    const variants = Array.isArray(p.variants) ? p.variants : [];
-    if (variants.length) {
-      const list = el("ul", "variants");
-      for (const v of variants) {
-        const row = el("li", v.in_stock ? null : "sold-out", variantText(v));
-        if (!v.in_stock) row.append(el("span", "stock", "Out of stock"));
-        list.append(row);
-      }
-      text.append(list);
+    const list = el("ul", "variants");
+    for (const v of variants) {
+      const row = el("li", v.in_stock ? null : "sold-out", variantText(v));
+      if (!v.in_stock) row.append(el("span", "stock", "Out of stock"));
+      list.append(row);
     }
+    text.append(list);
 
     item.append(text);
     return item;
   }
 
   function render(data, baseUrl) {
-    const products = (data.products || []).filter((p) => !p.hidden && p.name);
+    const products = (data.products || [])
+      .filter((p) => !p.hidden && p.name && Array.isArray(p.variants))
+      .sort((a, b) => a.name.localeCompare(b.name, "en-AU"));
     let shown = 0;
 
-    for (const c of data.collections || []) {
-      const inCollection = products
-        .filter((p) => p.collection === c.id)
-        .sort((a, b) => a.name.localeCompare(b.name, "en-AU"));
-      if (!inCollection.length) continue;
+    for (const s of SECTIONS) {
+      const list = el("ul", "products");
+      for (const p of products) {
+        const variants = p.variants
+          .filter((v) => s.types.includes(v.type))
+          .sort((a, b) => a.size_ml - b.size_ml);
+        if (variants.length) list.append(renderProduct(p, variants, baseUrl));
+      }
+      if (!list.children.length) continue;
 
       const section = el("section", "info collection");
-      section.id = c.id;
-      section.append(el("h2", null, c.name));
-      const list = el("ul", "products");
-      for (const p of inCollection) list.append(renderProduct(p, baseUrl));
+      section.id = s.id;
+      section.append(el("h2", null, s.name));
       section.append(list);
       root.append(section);
-      shown += inCollection.length;
+      shown += list.children.length;
     }
 
     if (shown) {
