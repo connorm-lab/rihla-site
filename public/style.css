@@ -249,9 +249,15 @@ a:focus-visible {
   text-align: center;
 }
 
-.page-head img {
+.page-head > a {
+  display: block;
   width: min(100%, 200px);
   margin: 0 auto 2.5rem;
+}
+
+.page-head img {
+  width: min(100%, 200px);
+  margin: 0 auto;
 }
 
 .page-head h1 {
