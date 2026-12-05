@@ -6,6 +6,8 @@ Website for Rihla Fragrances (https://rihlafragrances.com.au): a static site on 
 
 - `public/`: everything the Worker serves. Plain HTML, CSS and JS with no build step and no package manager.
 - `backend/lambda_function.py`: the enquiry Lambda (Python 3.14, `ap-southeast-2`). Standard library and `boto3` only.
+- `catalogue/`: source `catalogue.json` and its format. It is uploaded to S3 by hand, not served from the repo.
+- `docs/`: operations docs. Use placeholders such as `<BUCKET>` and `<DISTRIBUTION_ID>`; never the real distribution ID, bucket policy or account ID.
 - `wrangler.jsonc`: Worker config.
 
 ## Git and deployment
