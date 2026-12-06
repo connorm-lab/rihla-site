@@ -146,95 +146,9 @@ What to look for:
 
 In the browser, open **DevTools, Network**, tick **Disable cache**, reload, click `catalogue.json`, and read its **Response Headers**.
 
-## Create the IAM user for the stock admin app
+## Stock admin app
 
-The stock admin app (its own Worker on an admin subdomain) reads and writes the catalogue with an access key. The key belongs to an IAM user that can do only these things:
-
-- read and write `catalogue.json` and `test/catalogue.json`
-- read and write photos under `images/` and `test/images/`
-- invalidate this one CloudFront distribution, so a change shows on the site straight away
-
-It cannot list, delete or touch anything else in the bucket or the account. The policy is attached directly to the user (an inline policy), because accounts on AWS's newer sign-up experience can't use IAM groups. That account type allows IAM users for programmatic access only, with no console sign-in, which is all the app needs.
-
-In CloudShell:
-
-```bash
-BUCKET=<BUCKET>
-CF_DOMAIN=<CLOUDFRONT_DOMAIN>
-USER_NAME=rihla-stock-admin
-
-# Look up the account ID and distribution ID instead of typing them
-ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-DIST_ID=$(aws cloudfront list-distributions \
-  --query "DistributionList.Items[?DomainName=='$CF_DOMAIN'].Id" --output text)
-echo "account=$ACCOUNT_ID distribution=$DIST_ID"   # both must be filled in
-
-cat > stock-admin-policy.json <<POLICY
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "ReadWriteCatalogueAndPhotos",
-      "Effect": "Allow",
-      "Action": ["s3:GetObject", "s3:PutObject"],
-      "Resource": [
-        "arn:aws:s3:::$BUCKET/catalogue.json",
-        "arn:aws:s3:::$BUCKET/test/catalogue.json",
-        "arn:aws:s3:::$BUCKET/images/*",
-        "arn:aws:s3:::$BUCKET/test/images/*"
-      ]
-    },
-    {
-      "Sid": "InvalidateCatalogueCache",
-      "Effect": "Allow",
-      "Action": ["cloudfront:CreateInvalidation", "cloudfront:GetInvalidation"],
-      "Resource": "arn:aws:cloudfront::$ACCOUNT_ID:distribution/$DIST_ID"
-    }
-  ]
-}
-POLICY
-python3 -m json.tool stock-admin-policy.json > /dev/null && echo valid
-
-aws iam create-user --user-name "$USER_NAME"
-aws iam put-user-policy --user-name "$USER_NAME" \
-  --policy-name catalogue-read-write --policy-document file://stock-admin-policy.json
-aws iam create-access-key --user-name "$USER_NAME"
-rm stock-admin-policy.json
-```
-
-`create-access-key` prints the `AccessKeyId` and `SecretAccessKey`. The secret is shown only this once: save both in a password manager. They go into the Worker as secrets (`wrangler secret put`), never into a repository or a chat.
-
-### Check the key can do only what it should
-
-This runs in a subshell, so the key is forgotten when it ends. `read -s` keeps the secret off the screen and out of the shell history.
-
-```bash
-(
-  read -p  "Access key ID: " AWS_ACCESS_KEY_ID
-  read -sp "Secret access key: " AWS_SECRET_ACCESS_KEY; echo
-  export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
-  unset AWS_SESSION_TOKEN
-  aws sts get-caller-identity --query Arn --output text                 # expect .../user/rihla-stock-admin
-  aws s3 cp "s3://$BUCKET/test/catalogue.json" - | head -c 120; echo    # expect the start of the JSON
-  aws s3 ls "s3://$BUCKET/"                                            # expect AccessDenied
-  echo test | aws s3 cp - "s3://$BUCKET/not-allowed.txt"               # expect AccessDenied
-)
-```
-
-A new IAM user's permissions can take a few seconds to apply, so retry once if the first read is denied. Without `s3:ListBucket`, reading a key that doesn't exist also returns AccessDenied rather than NoSuchKey.
-
-### Rotate or remove the key
-
-```bash
-aws iam list-access-keys --user-name rihla-stock-admin
-aws iam create-access-key --user-name rihla-stock-admin                # new key; update the Worker secrets
-aws iam update-access-key --user-name rihla-stock-admin --access-key-id <OLD_KEY_ID> --status Inactive
-aws iam delete-access-key --user-name rihla-stock-admin --access-key-id <OLD_KEY_ID>   # once the app works on the new key
-
-# Remove the user entirely
-aws iam delete-user-policy --user-name rihla-stock-admin --policy-name catalogue-read-write
-aws iam delete-user --user-name rihla-stock-admin                      # after deleting its access keys
-```
+The stock admin app at `admin.rihlafragrances.com.au` edits the live catalogue file and uploads photos. It lives in its own private repository, which holds its documentation, including the IAM user it uses.
 
 ## Branch and pull request workflow
 
